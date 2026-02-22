@@ -1,0 +1,13 @@
+export interface CartItemDTO {
+  id: number;
+  productId: number;
+  productName: string;
+  quantity: number;
+  price: number;
+}
+
+export interface CartDTO {
+  id: number;
+  items: CartItemDTO[];
+  totalPrice: number;
+}

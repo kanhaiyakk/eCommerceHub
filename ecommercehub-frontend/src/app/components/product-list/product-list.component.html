@@ -1,0 +1,55 @@
+<div class="row">
+  <!-- Sidebar for Categories -->
+  <div class="col-md-3">
+    <div class="list-group">
+      <h5 class="list-group-item list-group-item-action active bg-dark border-dark">
+        Categories
+      </h5>
+      <button
+        type="button"
+        class="list-group-item list-group-item-action"
+        [class.active]="!currentCategoryId"
+        (click)="filterByCategory()"
+      >
+        All Products
+      </button>
+      <button
+        *ngFor="let category of categories"
+        type="button"
+        class="list-group-item list-group-item-action"
+        [class.active]="currentCategoryId == category.id"
+        (click)="filterByCategory(category.id)"
+      >
+        {{ category.name }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Product Grid -->
+  <div class="col-md-9">
+    <div class="row" *ngIf="products.length > 0; else noProducts">
+      <div class="col-md-4 mb-4" *ngFor="let product of products">
+        <div class="card h-100 shadow-sm">
+          <img [src]="product.imageUrl || 'assets/no-image.png'" class="card-img-top" alt="{{ product.name }}" style="height: 200px; object-fit: cover;">
+          <div class="card-body">
+            <h5 class="card-title text-primary">{{ product.name }}</h5>
+            <p class="card-text text-muted small">{{ product.categoryName }}</p>
+            <p class="card-text text-truncate">{{ product.description }}</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="h5 mb-0 font-weight-bold">{{ product.price | currency }}</span>
+              <a [routerLink]="['/products', product.id]" class="btn btn-outline-primary btn-sm">Details</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- No Products Template -->
+    <ng-template #noProducts>
+      <div class="text-center mt-5">
+        <h3 class="text-muted">No products found.</h3>
+        <p>Try searching for something else or browse another category!</p>
+      </div>
+    </ng-template>
+  </div>
+</div>

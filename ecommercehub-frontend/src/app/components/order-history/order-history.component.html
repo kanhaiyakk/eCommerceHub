@@ -1,0 +1,25 @@
+<div class="container">
+  <h3>My Orders</h3>
+  <div *ngIf="orders.length > 0; else noOrders">
+    <div class="card mb-3" *ngFor="let order of orders">
+      <div class="card-header d-flex justify-content-between">
+        <span><strong>Order ID:</strong> #{{ order.id }}</span>
+        <span><strong>Date:</strong> {{ order.orderDate | date:'medium' }}</span>
+        <span class="badge bg-success">{{ order.status }}</span>
+      </div>
+      <div class="card-body">
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item" *ngFor="let item of order.items">
+            {{ item.productName }} x {{ item.quantity }} - {{ (item.price * item.quantity) | currency }}
+          </li>
+        </ul>
+      </div>
+      <div class="card-footer text-right">
+        <strong>Total Amount: {{ order.totalAmount | currency }}</strong>
+      </div>
+    </div>
+  </div>
+  <ng-template #noOrders>
+    <div class="alert alert-info">You haven't placed any orders yet.</div>
+  </ng-template>
+</div>

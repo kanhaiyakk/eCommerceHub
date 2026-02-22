@@ -1,0 +1,18 @@
+<div *ngIf="product" class="container">
+  <div class="row">
+    <div class="col-md-6">
+      <img [src]="product.imageUrl || 'assets/no-image.png'" class="img-fluid" alt="{{ product.name }}">
+    </div>
+    <div class="col-md-6">
+      <h2>{{ product.name }}</h2>
+      <p class="text-muted">{{ product.categoryName }}</p>
+      <hr>
+      <p>{{ product.description }}</p>
+      <h3 class="text-primary">{{ product.price | currency }}</h3>
+      <p [ngClass]="{'text-success': product.stockQuantity > 0, 'text-danger': product.stockQuantity <= 0}">
+        {{ product.stockQuantity > 0 ? 'In Stock (' + product.stockQuantity + ')' : 'Out of Stock' }}
+      </p>
+      <button class="btn btn-success btn-lg" [disabled]="product.stockQuantity <= 0" (click)="addToCart()">Add to Cart</button>
+    </div>
+  </div>
+</div>

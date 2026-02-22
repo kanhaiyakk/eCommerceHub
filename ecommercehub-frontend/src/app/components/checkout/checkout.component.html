@@ -1,0 +1,73 @@
+<div class="container">
+  <div class="row">
+    <div class="col-md-8">
+      <div class="card mb-4">
+        <div class="card-header">
+          <h5>Shipping Address</h5>
+        </div>
+        <div class="card-body">
+          <div *ngIf="addresses.length > 0">
+            <h6>Select an existing address:</h6>
+            <div class="form-check mb-2" *ngFor="let addr of addresses">
+              <input class="form-check-input" type="radio" name="address" [id]="'addr' + addr.id" [value]="addr.id" [(ngModel)]="selectedAddressId">
+              <label class="form-check-label" [for]="'addr' + addr.id">
+                {{ addr.street }}, {{ addr.city }}, {{ addr.state }}, {{ addr.country }} - {{ addr.zipCode }}
+              </label>
+            </div>
+            <button class="btn btn-outline-secondary btn-sm mb-3" (click)="showAddressForm = !showAddressForm">
+              {{ showAddressForm ? 'Cancel' : 'Add New Address' }}
+            </button>
+          </div>
+
+          <div *ngIf="showAddressForm || addresses.length === 0">
+            <h6>Add New Address:</h6>
+            <form (ngSubmit)="saveAddress()">
+              <div class="row">
+                <div class="col-md-12 mb-2">
+                  <input type="text" class="form-control" placeholder="Street" name="street" [(ngModel)]="newAddress.street" required>
+                </div>
+                <div class="col-md-6 mb-2">
+                  <input type="text" class="form-control" placeholder="City" name="city" [(ngModel)]="newAddress.city" required>
+                </div>
+                <div class="col-md-6 mb-2">
+                  <input type="text" class="form-control" placeholder="State" name="state" [(ngModel)]="newAddress.state" required>
+                </div>
+                <div class="col-md-6 mb-2">
+                  <input type="text" class="form-control" placeholder="Country" name="country" [(ngModel)]="newAddress.country" required>
+                </div>
+                <div class="col-md-6 mb-2">
+                  <input type="text" class="form-control" placeholder="Zip Code" name="zipCode" [(ngModel)]="newAddress.zipCode" required>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm">Save Address</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-header">
+          <h5>Order Summary</h5>
+        </div>
+        <div class="card-body">
+          <div *ngIf="cart">
+            <div class="d-flex justify-content-between mb-2" *ngFor="let item of cart.items">
+              <span>{{ item.productName }} x {{ item.quantity }}</span>
+              <span>{{ (item.price * item.quantity) | currency }}</span>
+            </div>
+            <hr>
+            <div class="d-flex justify-content-between">
+              <strong>Total</strong>
+              <strong class="text-primary">{{ cart.totalPrice | currency }}</strong>
+            </div>
+            <button class="btn btn-success btn-block mt-3 w-100" [disabled]="!selectedAddressId" (click)='placeOrder()'>
+              Place Order
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

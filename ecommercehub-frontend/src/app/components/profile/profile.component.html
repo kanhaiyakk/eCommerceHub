@@ -1,0 +1,23 @@
+<div class="container mt-5">
+  <div class="card shadow">
+    <div class="card-header bg-primary text-white">
+      <h3>User Profile</h3>
+    </div>
+    <div class="card-body">
+      <div class="row mb-3">
+        <div class="col-md-3 font-weight-bold">Email:</div>
+        <div class="col-md-9">{{ currentUser.email }}</div>
+      </div>
+      <div class="row mb-3">
+        <div class="col-md-3 font-weight-bold">User ID:</div>
+        <div class="col-md-9">{{ currentUser.id }}</div>
+      </div>
+      <div class="row mb-3">
+        <div class="col-md-3 font-weight-bold">Roles:</div>
+        <div class="col-md-9">
+          <span *ngFor="let role of currentUser.roles" class="badge bg-info me-1">{{ role }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
